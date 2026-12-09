@@ -881,6 +881,17 @@ export class GraphService {
     if ((node.paths?.length ?? 0) > MAX_LINKS || (node.docs?.length ?? 0) > MAX_LINKS) {
       return reject('invalid_node', `node ${node.id} may carry at most ${MAX_LINKS} paths and docs`)
     }
+    // A link names a workspace or sibling-repository path; the dashboard
+    // resolves it against those roots, so an absolute path cannot resolve and
+    // would count as missing (D120).
+    for (const link of [...(node.paths ?? []), ...(node.docs ?? [])]) {
+      if (isAbsoluteLink(link)) {
+        return reject(
+          'invalid_link',
+          `node ${node.id} names the absolute path ${link}; paths and docs are relative to the workspace or a sibling repository`,
+        )
+      }
+    }
     if ((node.milestones?.length ?? 0) > MAX_MILESTONES) {
       return reject('invalid_node', `node ${node.id} may carry at most ${MAX_MILESTONES} milestones`)
     }
@@ -1084,6 +1095,11 @@ export class GraphService {
 
 function reject(code: string, message: string): { kind: 'rejected'; code: string; message: string } {
   return { kind: 'rejected', code, message }
+}
+
+/** A drive-rooted, UNC, or root-relative link names no repository path. */
+function isAbsoluteLink(link: string): boolean {
+  return /^[A-Za-z]:[\\/]/.test(link) || link.startsWith('\\\\') || link.startsWith('/')
 }
 
 function sameNodePayload(existing: NodePayload | undefined, next: NodeInput): boolean {

@@ -130,6 +130,10 @@ conflict is returned with every `graph_query` result.
 | `scope` | no | defaults to `repo` |
 | `validFrom` / `validTo` | no | when the claim starts and stops holding |
 
+`paths` and `docs` name a file, directory, or glob relative to the workspace or a
+sibling repository directory; an absolute path is refused, because the dashboard
+resolves links against those roots (D120).
+
 Both endpoints of an edge must exist — in this call or an earlier one. The whole
 call is validated before anything is appended: a batch that is half applied is a
 graph nobody can reason about. A node or edge named twice in one call is folded

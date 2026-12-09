@@ -238,6 +238,77 @@ test('an edge to a node that does not exist is refused', async () => {
   assert.equal(result.code, 'missing_endpoint')
 })
 
+test('a node link must be repository-relative', async () => {
+  const host = fakeHost()
+  apply(host.ctx)
+  const cwd = workspace()
+
+  await call(
+    host,
+    'graph_write',
+    { nodes: [{ id: 'objective', type: 'objective', label: 'Port' }], evidence: EVIDENCE },
+    cwd,
+  )
+
+  const absolute = await call(
+    host,
+    'graph_write',
+    {
+      nodes: [
+        {
+          id: 'component/distribution',
+          type: 'component',
+          label: 'distribution',
+          paths: [path.join(cwd, 'README.md')],
+        },
+      ],
+      edges: [{ from: 'component/distribution', type: 'serves', to: 'objective' }],
+      evidence: EVIDENCE,
+    },
+    cwd,
+  )
+  assert.equal(absolute.ok, false)
+  assert.equal(absolute.code, 'invalid_link')
+
+  const absoluteDoc = await call(
+    host,
+    'graph_write',
+    {
+      nodes: [
+        {
+          id: 'component/distribution',
+          type: 'component',
+          label: 'distribution',
+          docs: ['C:\\notes\\design.md'],
+        },
+      ],
+      evidence: EVIDENCE,
+    },
+    cwd,
+  )
+  assert.equal(absoluteDoc.ok, false)
+  assert.equal(absoluteDoc.code, 'invalid_link')
+
+  const relative = await call(
+    host,
+    'graph_write',
+    {
+      nodes: [
+        {
+          id: 'component/distribution',
+          type: 'component',
+          label: 'distribution',
+          paths: ['README.md'],
+          docs: ['docs/design.md'],
+        },
+      ],
+      evidence: EVIDENCE,
+    },
+    cwd,
+  )
+  assert.equal(relative.ok, true)
+})
+
 test('writing the same node again is a no-op, and a changed node supersedes', async () => {
   const host = fakeHost()
   apply(host.ctx)
