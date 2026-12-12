@@ -120,7 +120,7 @@ If nothing appears:
 | An expectation differs | `errors` with a `direction` and evidence | The one-shot check and the calibration |
 | A rule is distilled | `heuristic` with `errorIds` | Experience, not a one-shot note |
 
-`label` is the line the next reader sees; `value` adds what the reader needs beyond the name. For a task, the value says where the work stands and what is still unconfirmed — not what is finished.
+`label` is the line the next reader sees; for `task/current`, it is the commitment — what the work is and what done means — not a version or a status. `value` adds what the reader needs beyond the name: for a task, where the work stands and what is still unconfirmed, not what is finished.
 
 ### What not to record
 

@@ -101,12 +101,17 @@ const NODE_INPUT_SCHEMA = {
       enum: [...NODE_TYPES],
       description: NODE_TYPES.map((type) => `${type}: ${NODE_TYPE_HINT[type]}`).join('; '),
     },
-    label: { type: 'string', description: 'A short human-readable name.' },
+    label: {
+      type: 'string',
+      description:
+        'A short human-readable name. For `task/current`, the commitment: what the work is and what ' +
+        'done means, not a version or a status.',
+    },
     value: {
       type: 'string',
       description:
         'What it is, one sentence. For a decision, put the reason here; for a fact, the claim; ' +
-        'for a heuristic, the rule or action.',
+        'for a heuristic, the rule or action; for a task, the progress and what remains.',
     },
     direction: {
       type: 'string',

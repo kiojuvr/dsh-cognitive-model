@@ -134,6 +134,12 @@ conflict is returned with every `graph_query` result.
 sibling repository directory; an absolute path is refused, because the dashboard
 resolves links against those roots (D120).
 
+For `task/current`, the `label` is the commitment — what the work is and what done
+means — and the `value` is the progress and what remains. A version or a status in
+the label goes stale by construction; the dashboard is read by the human to judge
+whether the task still matches the work, and the label is the line they read first
+(D122).
+
 Both endpoints of an edge must exist — in this call or an earlier one. The whole
 call is validated before anything is appended: a batch that is half applied is a
 graph nobody can reason about. A node or edge named twice in one call is folded
