@@ -55,6 +55,8 @@ dsh plugin add @kioju/dsh-cognitive-model
 
 追加した時点で有効になります。**Plugins** でオフならオンにしてください。
 
+DSH `0.3.0-rc.1` 以降が必要です（`engines.dsh: ^0.3.0-rc.1`）。
+
 パッケージはそれ自体が bundle（`dsh.bundle.patch`）で、`@kioju/dsh-cognitive-core` は通常の依存として入ります。チェックアウトもビルドも、パッケージの隣に何かを置く必要もありません。
 
 このグラフを描く**「認知」タブ**は `@kioju/dsh-cognitive-dashboard` です。エージェントが見ているものを見るために、こちらも入れてください:

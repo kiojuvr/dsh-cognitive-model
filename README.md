@@ -55,6 +55,8 @@ dsh plugin add @kioju/dsh-cognitive-model
 
 The plugin is enabled when it is added; switch it on in **Plugins** if it is not.
 
+Requires DSH `0.3.0-rc.1` or newer (`engines.dsh: ^0.3.0-rc.1`).
+
 The package is its own bundle (`dsh.bundle.patch`), and `@kioju/dsh-cognitive-core` arrives as an ordinary dependency — no checkout, no build step, nothing to place beside the package.
 
 The **Cognition** tab that draws this graph is `@kioju/dsh-cognitive-dashboard`. Install it too to see what the agent sees:
